@@ -4,6 +4,8 @@
 import native.forestry.api.recipes.ISqueezerManager;
 import native.forestry.api.recipes.IFermenterRecipe;
 import native.forestry.core.config.Config;
+import native.forestry.core.utils.ItemStackUtil;
+import native.java.util.Random;
 import native.net.minecraft.item.ItemStack;
 import mixin.CallbackInfoReturnable;
 
@@ -29,6 +31,8 @@ zenClass MixinModuleFluids {
 /*
 Remove default no-fermentated recipe flood
 for better performance and less HEI junk.
+Also reject every Biomass recipe except [Plantball] and [Bio Chaff]
+so only the reworked recipes reach the tank fluid filters.
 */
 #mixin { targets: 'forestry.factory.recipes.FermenterRecipeManager' }
 zenClass MixinFermenterRecipeManager {
@@ -41,7 +45,36 @@ zenClass MixinFermenterRecipeManager {
   function removeRecipe(recipe as IFermenterRecipe, cir as CallbackInfoReturnable) as void {
     if (recipe.fermentationValue <= 0) {
       cir.setReturnValue(false);
+      return;
     }
+
+    val output = recipe.output;
+    if (isNull(output) || output.getName() != 'biomass') return;
+
+    val resource = recipe.resource;
+    if (isNull(resource) || resource.isEmpty()) {
+      cir.setReturnValue(false);
+      return;
+    }
+
+    val item = resource.getItem();
+    val id = isNull(item) ? '' : item.getRegistryName().toString();
+    val meta = resource.getMetadata();
+    if (id == 'ic2:crafting' && (meta == 20 || meta == 21)) return;
+
+    cir.setReturnValue(false);
+  }
+}
+
+/*
+Buffer three full operations of [Bio Chaff] in Honey (10,000 mB each)
+so an unpiped product tank does not stall the Fermenter.
+*/
+#mixin { targets: 'forestry.factory.tiles.TileFermenter' }
+zenClass MixinTileFermenter {
+  #mixin ModifyConstant { method: '<init>', constant: { intValue: 10000, ordinal: 1 } }
+  function increaseProductTank(value as int) as int {
+    return 32000;
   }
 }
 
@@ -128,5 +161,71 @@ zenClass MixinEntityButterfly {
       ci.setReturnValue(true);
       ci.cancel();
     }
+  }
+}
+
+/*
+Fix wax cast durability consumption:
+Consume 1 durability per craft operation instead of per output item,
+and respect Unbreaking enchantments and {Unbreakable: 1b}.
+*/
+#mixin { targets: 'forestry.apiculture.items.ItemWaxCast' }
+zenClass MixinItemWaxCast {
+  static RAND as Random = Random();
+
+  #mixin Overwrite
+  function planUsed(plan as ItemStack, result as ItemStack) as ItemStack {
+    if (plan.attemptDamageItem(1, RAND, null) || plan.getItemDamage() >= plan.getMaxDamage()) {
+      return ItemStack.EMPTY;
+    }
+    return plan;
+  }
+}
+
+/*
+Allow enchanted and unbreakable wax casts in the fabricator plan slot.
+Forestry's isPlan previously used isIdenticalItemIgnoreCaps which rejected
+any plan with NBT when recipes were registered without NBT.
+*/
+#mixin { targets: 'forestry.factory.recipes.FabricatorRecipeManager' }
+zenClass MixinFabricatorRecipeManager {
+  #mixin Static
+  #mixin Redirect
+  #{
+  #  method: 'isPlan',
+  #  at: {
+  #    value: 'INVOKE',
+  #    target: 'Lforestry/core/utils/ItemStackUtil;isIdenticalItemIgnoreCaps(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z'
+  #  }
+  #}
+  function allowTaggedPlan(lhs as ItemStack, rhs as ItemStack) as bool {
+    return ItemStackUtil.isCraftingEquivalent(lhs, rhs);
+  }
+}
+
+/*
+Speed up Forestry Analyzer to process 1 individual per 5-tick poll
+after removing Requious Advanced Analyzer.
+*/
+#mixin { targets: 'forestry.core.tiles.TileAnalyzer' }
+zenClass MixinTileAnalyzer {
+  #mixin ModifyConstant { method: 'moveSpecimenToAnalyzeSlot', constant: { intValue: 125 } }
+  function speedUpAnalysis(value as int) as int {
+    return 1;
+  }
+}
+
+/*
+Allow NBT enchantment glint ({ ench: [...] }) on Forestry genetic items,
+so JEI preview saplings can carry Random Things enchantmentColor tints.
+ItemGE#hasEffect normally ignores NBT and only asks the species.
+*/
+#mixin { targets: 'forestry.core.genetics.ItemGE' }
+zenClass MixinItemGE {
+  #mixin ModifyReturnValue { method: 'func_77636_d', at: { value: 'RETURN' } }
+  function allowEnchantmentGlint(orig as bool, stack as ItemStack) as bool {
+    if (orig) return true;
+    if (stack.isEmpty() || !stack.hasTagCompound()) return false;
+    return stack.getTagCompound().getTagList('ench', 10).tagCount() > 0;
   }
 }

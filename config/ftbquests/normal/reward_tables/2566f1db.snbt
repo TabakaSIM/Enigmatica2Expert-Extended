@@ -1,5 +1,5 @@
 {
-	title: "Materials",
+	title: "{e2ee.reward.2566f1db}",
 	loot_size: 1,
 	rewards: [{
 		icon: {
@@ -525,6 +525,22 @@
 			id: "plustic:battery_cell",
 			tag: {
 				Material: "manyullyn"
+			}
+		}
+	},
+	{
+		item: {
+			id: "conarm:armor_plate",
+			tag: {
+				Material: "quantum"
+			}
+		}
+	},
+	{
+		item: {
+			id: "tconstruct:tough_binding",
+			tag: {
+				Material: "quantum"
 			}
 		}
 	}],

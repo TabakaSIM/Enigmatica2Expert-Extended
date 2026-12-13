@@ -35,6 +35,8 @@ fluid.mithrillium=熔融秘银
 fluid.adaminite=熔融精金
 fluid.mithminite=熔融秘金
 fluid.glitch=熔融故障灌注
+fluid.titanium_iridium_alloy=熔融钛铱合金
+fluid.quantum=熔融量子
 
 #Enchanted Steam
 item.contenttweaker.naquadah_resevoir_grade_1.name=星辉催化剂
@@ -319,6 +321,13 @@ e2ee.tconstruct.trait.glitch_drop.name=故障合成器
 e2ee.tconstruct.trait.glitch_drop.description=击杀有时会掉落原始物质。\n§o需要全套。
 e2ee.tconstruct.trait.glitch_power.name=故障之力
 e2ee.tconstruct.trait.glitch_power.description=击杀时永久增加攻击伤害。\n§o+2伤害 (6%概率), 最高+18。
+e2ee.tconstruct.material.quantum.name=量子
+e2ee.tconstruct.trait.quantum_power_armor.name=量子之力
+e2ee.tconstruct.trait.quantum_power_armor.description=☀ 头盔：补充空气、自动进食、移除中毒/凋零/辐射、有电时保持夜视。\n⚑ 胸甲：RF喷气背包（悬停、前进推力、高度上限），火焰免疫，伤害吸收→RF。\n✔ 护腿：加速冲刺（水中亦可），跳跃辅助，消耗RF。\n⚡ 靴子：超级跳跃，免疫摔落伤害（~10格免费，之后消耗RF）。
+e2ee.tconstruct.trait.quantum_power.name=量子之力
+e2ee.tconstruct.trait.quantum_power.description=⚃ 连续挖掘同个方块：每次+2挖掘速度。\n⚔ 连续攻击同个目标：每次+2伤害，可叠加。
+modifier.quantum_power_armor.name=量子之力
+modifier.quantum_power.name=量子之力
 e2ee.tconstruct.trait.faraday.name=法拉第
 e2ee.tconstruct.trait.faraday.description=防止因沉浸工程线缆造成的电击伤害。
 e2ee.tconstruct.trait.vaporizer.name=汽化器
@@ -659,14 +668,13 @@ tooltips.dim_stages.remind_skyblock=§e你再次进入了一个§b空岛§e世�
 # - "e2ee.jei.{id}.{entry}" format recommended
 # --------------------------------------
 e2ee.jei.rats_consuming.title=老鼠食用
-e2ee.jei.alchemists_stone.title=Alchemists Stone
-e2ee.jei.alienist_stone.title=Alienists Stone
-e2ee.jei.transmuter_stone.title=Transmuters Stone
+e2ee.jei.alchemists_stone.title=炼金师之石
+e2ee.jei.alienist_stone.title=异学家之石
+e2ee.jei.transmuter_stone.title=嬗变师之石
 
 # --------------------------------------
 # Requious Fracto custom JEI categories
 # --------------------------------------
-requious.jei.recipe.adv_bee_analyzer=高级蜜蜂分析仪
 requious.jei.recipe.arboreal_extractor=树汁提取器
 requious.jei.recipe.barrel_milking=桶交互
 requious.jei.recipe.beacon_effects=信标效果
@@ -698,7 +706,6 @@ requious.jei.recipe.typewriter=打字机
 requious.jei.recipe.witch_water=巫水转化
 
 # Actually Requious Fracto blocks
-tile.adv_bee_analyzer.name=高级蜜蜂分析仪
 tile.infinity_furnace.name=无尽熔炉
 tile.replicator.name=§5复制机
 
@@ -821,3 +828,11 @@ enchantment.randomthings.magnetic.desc=具有磁性附魔的工具，会吸收�
 # --------------------------------------
 item.contenttweaker.hand_framing_tool.name=手持装饰工具
 tooltips.lang.hand_framing_tool=无需工作台即可在世界中装饰抽屉。\n通过合成将模板方块（侧面 / 正面 / 边框）放入此工具，然后右键点击任意抽屉或边框即可应用装饰。\n已装饰的抽屉和紧凑抽屉可以立即重新装饰。普通抽屉首次使用时会转换为可装饰的变体。\n模板方块在合成时不会被消耗——只会记录对应槽位中的第一个物品到工具中。
+itemGroup.other=ContentTweaker
+fluid.seed=种子
+contenttweaker.part.fluid=%s
+enchantment.cyclicmagic.enchantment.beheading.desc=使生物有概率掉落头颅。
+enchantment.cyclicmagic.enchantment.launch.desc=增加额外跳跃次数，每级增加一次。
+enchantment.cyclicmagic.enchantment.lifeleech.desc=从目标身上吸取生命值。
+enchantment.cyclicmagic.enchantment.quickdraw.desc=使弓的蓄力速度提高至三倍。
+enchantment.cyclicmagic.enchantment.waterwalking.desc=允许在水面上行走；按住潜行键可入水游泳。
