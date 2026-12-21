@@ -268,6 +268,7 @@ mods.thermalexpansion.Coolant.addCoolant(<liquid:blockfluidantimatter>, 5000000,
 //####################################
 
 recipes.remove(<ore:dustEnderium>.firstItem * 4);
+mods.thermalexpansion.Centrifuge.removeRecipe(<thermalfoundation:material:103>);
 
 // Remove Lead platinum alloy -> Enderium (used only to two-step craft for enderium)
 mods.nuclearcraft.Infuser.removeRecipeWithOutput(<ore:ingotEnderium>.firstItem);
@@ -551,6 +552,17 @@ for out, list in dustAlts {
   recipes.remove(out);
   recipes.addShapeless('te_dust_' ~ out.damage ~ ' x1', out, [list[0], list[0], <ore:dustRedstone>, list[1]]);
   recipes.addShapeless('te_dust_' ~ out.damage ~ ' x4', out * 4, [list[0], list[0], list[2], <ore:dustRedstone>, list[1]]);
+}
+
+// Split a full batch so the x4 crafting recipes cannot duplicate the ingredients.
+for blend, outputs in {
+  <thermalfoundation:material:1024>: [<minecraft:blaze_powder> * 2, <thermalfoundation:material:771>, <minecraft:redstone>],
+  <thermalfoundation:material:1025>: [<thermalfoundation:material:2049> * 2, <minecraft:snowball>, <minecraft:redstone>],
+  <thermalfoundation:material:1026>: [<thermalfoundation:material:2051> * 2, <thermalfoundation:material:772>, <minecraft:redstone>],
+  <thermalfoundation:material:1027>: [<thermalfoundation:material:2053> * 2, <thermalfoundation:material:770>, <minecraft:redstone>],
+} as crafttweaker.item.WeightedItemStack[][IItemStack] {
+  mods.thermalexpansion.Centrifuge.removeRecipe(blend);
+  mods.thermalexpansion.Centrifuge.addRecipe(outputs, blend * 4, null, 4000);
 }
 
 // Clear content of reserviors

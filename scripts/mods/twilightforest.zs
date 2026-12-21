@@ -6,7 +6,6 @@ import crafttweaker.item.WeightedItemStack;
 import crafttweaker.entity.IEntityDefinition;
 
 val toRemove = [
-  <twilightforest:knightmetal_chestplate>,
   <twilightforest:steeleaf_boots>,
   <twilightforest:steeleaf_chestplate>,
   <twilightforest:steeleaf_helmet>,
@@ -250,7 +249,7 @@ craft.remake(<twilightforest:boss_spawner:1>, ['pretty',
   'P': <forestry:propolis:*>, // Propolis
 });
 
-// [Alpha Yeti Spawner] from [Glitch Infused Ingot][+3]
+// [Alpha Yeti Spawner] from [Unstable Glitch Fragment][+3]
 craft.remake(<twilightforest:boss_spawner:7>, ['pretty',
   '□ A □',
   '■ ▬ ■',
@@ -258,10 +257,10 @@ craft.remake(<twilightforest:boss_spawner:7>, ['pretty',
   '□': <ore:plateMithril>, // Mana Infused Plate
   'A': <ore:furArctic>, // Arctic Fur
   '■': <twilightforest:block_storage>, // Block of Ironwood
-  '▬': <ore:ingotGlitch>, // Glitch Infused Ingot
+  '▬': <deepmoblearning:glitch_fragment>, // Unstable Glitch Fragment
 });
 
-// [Knight Phantoms Spawner] from [Glitch Infused Ingot][+3]
+// [Knight Phantoms Spawner] from [Unstable Glitch Fragment][+3]
 craft.remake(<twilightforest:boss_spawner:4>, ['pretty',
   '□ M □',
   '■ ▬ ■',
@@ -269,10 +268,10 @@ craft.remake(<twilightforest:boss_spawner:4>, ['pretty',
   '□': <ore:plateMithril>, // Mana Infused Plate
   'M': <twilightforest:cooked_meef>, // Meef Steak
   '■': <twilightforest:block_storage>, // Block of Ironwood
-  '▬': <ore:ingotGlitch>, // Glitch Infused Ingot
+  '▬': <deepmoblearning:glitch_fragment>, // Unstable Glitch Fragment
 });
 
-// [Minoshroom Spawner] from [Glitch Infused Ingot][+3]
+// [Minoshroom Spawner] from [Unstable Glitch Fragment][+3]
 craft.remake(<twilightforest:boss_spawner:6>, ['pretty',
   '□ C □',
   '■ ▬ ■',
@@ -280,7 +279,7 @@ craft.remake(<twilightforest:boss_spawner:6>, ['pretty',
   '□': <ore:plateMithril>, // Mana Infused Plate
   'C': <twilightforest:cicada>, // Cicada
   '■': <twilightforest:block_storage>, // Block of Ironwood
-  '▬': <ore:ingotGlitch>, // Glitch Infused Ingot
+  '▬': <deepmoblearning:glitch_fragment>, // Unstable Glitch Fragment
 });
 
 // [Hydra Spawner] from [Galactic Potato][+3]
