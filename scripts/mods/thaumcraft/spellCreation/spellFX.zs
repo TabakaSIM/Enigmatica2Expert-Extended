@@ -27,7 +27,6 @@ zenClass SpellFX {
   static chronostasis       as function(FocusEffect,World,double,double,double,double,double,double)void;
   static crossbreed         as function(FocusEffect,World,double,double,double,double,double,double)void;
   static crystalize         as function(FocusEffect,World,double,double,double,double,double,double)void;
-  static efreetFlame        as function(FocusEffect,World,double,double,double,double,double,double)void;
   static enderRift          as function(FocusEffect,World,double,double,double,double,double,double)void;
   static explosion          as function(FocusEffect,World,double,double,double,double,double,double)void;
   static feralis            as function(FocusEffect,World,double,double,double,double,double,double)void;

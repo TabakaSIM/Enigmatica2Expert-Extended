@@ -113,20 +113,6 @@ SpellFX.crystalize = function (effect as FocusEffect, world as World, posX as do
   ParticleEngine.addEffectWithDelay(world, fb, world.rand.nextInt(4));
 };
 
-SpellFX.efreetFlame = function (effect as FocusEffect, world as World, posX as double, posY as double, posZ as double, motionX as double, motionY as double, motionZ as double) as void {
-  val fb as FXGeneric = FXGeneric(world, posX, posY, posZ, motionX, motionY, motionZ);
-  fb.setMaxAge(8);
-  fb.setRBGColorF(0.4706f + (world.rand.nextFloat() - 0.5f) * 0.05f, 0.4706f + (world.rand.nextFloat() - 0.5f) * 0.05f, 0.4706f + (world.rand.nextFloat() - 0.5f) * 0.05f);
-  fb.setGridSize(16);
-  fb.setParticles(72 + world.rand.nextInt(4), 1, 1);
-  fb.setScale(2.0 + world.rand.nextFloat() * 4.0);
-  fb.setLoop(false);
-  fb.setSlowDown(0.9);
-  fb.setGravity(0.0);
-  fb.setRotationSpeed(world.rand.nextFloat(), 0.0);
-  ParticleEngine.addEffectWithDelay(world, fb, world.rand.nextInt(4));
-};
-
 SpellFX.enderRift = function (effect as FocusEffect, world as World, posX as double, posY as double, posZ as double, motionX as double, motionY as double, motionZ as double) as void {
   val fb as FXGeneric = FXGeneric(world, posX, posY, posZ, motionX, motionY, motionZ);
   fb.setMaxAge(8);
