@@ -150,7 +150,7 @@ mods.thaumcraft.Infusion.registerRecipe(
   10, // Instability
 
   Aspects('250✨ 250♾️ 150💪 250🔮 250〇'),
-  <thaumicaugmentation:gauntlet:1>, // CentralItem
+  <thaumcraft:vis_resonator>, // CentralItem
   [<thaumcraft:primordial_pearl:*>, <kami:ichorweave_fabric>, <kami:ichorium_ingot>, <kami:ichorweave_fabric>,  <kami:ichorium_ingot>, <kami:ichorweave_fabric>,  <kami:ichorium_ingot>, <kami:ichorweave_fabric>]
 );
 
@@ -161,7 +161,7 @@ mods.thaumcraft.Infusion.registerRecipe(
   <kami:focus_pouch>, // Output
   10, // Instability
   Aspects('100♾️ 150👨 250🔮 250〇 100🔨'),
-  <thaumcraft:focus_pouch>, // CentralItem
+  <thaumcraft:baubles:6>, // CentralItem
   [<kami:ichorweave_fabric>, <thaumcraft:hungry_chest>, <kami:ichorweave_fabric>, <thaumictinkerer:arcane_quartz>, <kami:ichorweave_fabric>, <botania:manaresource:15>, <kami:ichorweave_fabric>, <thaumictinkerer:arcane_quartz>]
 );
 
