@@ -22,8 +22,9 @@ mods.thaumcraft.ArcaneWorkbench.registerShapedRecipe('ichor',
 
 mods.astralsorcery.Lightwell.addLiquefaction(<kami:ichor>, <liquid:ichorium>, 0.1, 15.0, 15630848);
 mods.astralsorcery.Lightwell.addLiquefaction(<kami:ichor_block>, <liquid:ichorium>, 0.2, 75.0, 15630848);
-
 mods.thaumcraft.Infusion.removeRecipe(<kami:ichorium_ingot>);
+
+mods.thaumcraft.ArcaneWorkbench.removeRecipe(<kami:ichorweave_fabric>);
 mods.thaumcraft.ArcaneWorkbench.registerShapedRecipe('ichor_cloth',
   'KAMI_ICHORWEAVE_FABRIC',
   50,
@@ -37,7 +38,7 @@ mods.thaumcraft.ArcaneWorkbench.registerShapedRecipe('ichor_cloth',
     'E': <thaumcraft:fabric>,
   }).shaped());
 
-mods.thaumcraft.ArcaneWorkbench.removeRecipe(<kami:blessed_silverwood_rod>);
+mods.thaumcraft.Infusion.removeRecipe(<kami:blessed_silverwood_rod>);
 mods.thaumcraft.ArcaneWorkbench.registerShapedRecipe('blessed_silverwood_rod',
   'KAMI_ICHORIUM_TOOLS',
   50,
