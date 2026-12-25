@@ -338,6 +338,8 @@ for item in <ore:listAllmeatraw>.items {
 
 mods.thaumicwonders.CatalyzationChamber.removeAll();
 
+mods.thaumicwonders.CatalyzationChamber.addRecipe(<thaumicwonders:primordial_grain>, <appliedenergistics2:material:6>,  <thaumcraft:primordial_pearl:7>, 100);
+
 val clusterList = [
   <jaopca:item_clusteraluminium>,
   <jaopca:item_clusteramber>,
